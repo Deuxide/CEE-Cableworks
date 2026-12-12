@@ -47,6 +47,29 @@ public final class TrayShapes {
         return shapes;
     }
 
+    /**
+     * One shape for the boxes turned by a rotation about the block centre, with every box raised by yOffset first. The
+     * rotation is the layer's orientation from TrayOrientation.
+     */
+    public static VoxelShape buildOriented(double[][] boxes, double yOffset, int[][] turn) {
+        VoxelShape shape = Shapes.empty();
+        for (double[] box : boxes) {
+            double[] lo = {Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE};
+            double[] hi = {-Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+            for (double x : new double[] {box[0], box[3]})
+                for (double y : new double[] {box[1] + yOffset, box[4] + yOffset})
+                    for (double z : new double[] {box[2], box[5]}) {
+                        double[] r = TrayOrientation.apply(turn, new double[] {x - 8, y - 8, z - 8});
+                        for (int i = 0; i < 3; i++) {
+                            lo[i] = Math.min(lo[i], r[i] + 8);
+                            hi[i] = Math.max(hi[i], r[i] + 8);
+                        }
+                    }
+            shape = Shapes.or(shape, Shapes.box(lo[0] / 16, lo[1] / 16, lo[2] / 16, hi[0] / 16, hi[1] / 16, hi[2] / 16));
+        }
+        return shape.optimize();
+    }
+
     // One clockwise quarter turn seen from above, matching the blockstate y=90 rotation.
     private static double[] rotateQuarter(double[] b) {
         return new double[] {16 - b[5], b[1], b[0], 16 - b[2], b[4], b[3]};

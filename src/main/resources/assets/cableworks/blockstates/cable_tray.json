@@ -1,316 +1,1308 @@
 {
-  "multipart": [
-    {
-      "when": {
-        "bottom": "straight",
-        "bottom_facing": "north"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_straight"
-      }
-    },
-    {
-      "when": {
-        "bottom": "straight",
-        "bottom_facing": "east"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_straight",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "bottom": "straight",
-        "bottom_facing": "south"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_straight",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "bottom": "straight",
-        "bottom_facing": "west"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_straight",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "bottom": "bend",
-        "bottom_facing": "north"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_bend"
-      }
-    },
-    {
-      "when": {
-        "bottom": "bend",
-        "bottom_facing": "east"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_bend",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "bottom": "bend",
-        "bottom_facing": "south"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_bend",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "bottom": "bend",
-        "bottom_facing": "west"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_bend",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "bottom": "tee",
-        "bottom_facing": "north"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_tee"
-      }
-    },
-    {
-      "when": {
-        "bottom": "tee",
-        "bottom_facing": "east"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_tee",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "bottom": "tee",
-        "bottom_facing": "south"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_tee",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "bottom": "tee",
-        "bottom_facing": "west"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_tee",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "top": "straight",
-        "top_facing": "north"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_straight_top"
-      }
-    },
-    {
-      "when": {
-        "top": "straight",
-        "top_facing": "east"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_straight_top",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "top": "straight",
-        "top_facing": "south"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_straight_top",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "top": "straight",
-        "top_facing": "west"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_straight_top",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "top": "bend",
-        "top_facing": "north"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_bend_top"
-      }
-    },
-    {
-      "when": {
-        "top": "bend",
-        "top_facing": "east"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_bend_top",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "top": "bend",
-        "top_facing": "south"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_bend_top",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "top": "bend",
-        "top_facing": "west"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_bend_top",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "top": "tee",
-        "top_facing": "north"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_tee_top"
-      }
-    },
-    {
-      "when": {
-        "top": "tee",
-        "top_facing": "east"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_tee_top",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "top": "tee",
-        "top_facing": "south"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_tee_top",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "top": "tee",
-        "top_facing": "west"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_tee_top",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "bottom": "heavy_straight",
-        "bottom_facing": "north"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_heavy_straight"
-      }
-    },
-    {
-      "when": {
-        "bottom": "heavy_straight",
-        "bottom_facing": "east"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_heavy_straight",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "bottom": "heavy_straight",
-        "bottom_facing": "south"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_heavy_straight",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "bottom": "heavy_straight",
-        "bottom_facing": "west"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_heavy_straight",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "top": "heavy_straight",
-        "top_facing": "north"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_heavy_straight_top"
-      }
-    },
-    {
-      "when": {
-        "top": "heavy_straight",
-        "top_facing": "east"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_heavy_straight_top",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "top": "heavy_straight",
-        "top_facing": "south"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_heavy_straight_top",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "top": "heavy_straight",
-        "top_facing": "west"
-      },
-      "apply": {
-        "model": "cableworks:block/cable_tray_heavy_straight_top",
-        "y": 270
-      }
-    }
-  ]
+	"multipart": [
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "down",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "down",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "down",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "down",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "up",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_up_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "up",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_up_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "up",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_up_south"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "up",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_up_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "north",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_north_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "north",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_north_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "south",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_south_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "south",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_south_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "west",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_west_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "west",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_west_south"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "east",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_east_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "straight",
+				"bottom_mount": "east",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_east_south"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "down",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "down",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "down",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "down",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "up",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_up_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "up",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_up_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "up",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_up_south"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "up",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_up_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "north",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_north_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "north",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_north_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "south",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_south_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "south",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_south_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "west",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_west_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "west",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_west_south"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "east",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_east_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "bend",
+				"bottom_mount": "east",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_east_south"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "down",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "down",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "down",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "down",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "up",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_up_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "up",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_up_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "up",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_up_south"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "up",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_up_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "north",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_north_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "north",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_north_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "south",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_south_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "south",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_south_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "west",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_west_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "west",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_west_south"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "east",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_east_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "tee",
+				"bottom_mount": "east",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_east_south"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "down",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "down",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "down",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "down",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "up",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_up_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "up",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_up_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "up",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_up_south"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "up",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_up_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "north",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_north_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "north",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_north_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "south",
+				"bottom_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_south_east"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "south",
+				"bottom_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_south_west"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "west",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_west_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "west",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_west_south"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "east",
+				"bottom_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_east_north"
+			}
+		},
+		{
+			"when": {
+				"bottom": "heavy_straight",
+				"bottom_mount": "east",
+				"bottom_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_east_south"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "down",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "down",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_top",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "down",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_top",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "down",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_top",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "up",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_up_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "up",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_up_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "up",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_up_south_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "up",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_up_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "north",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_north_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "north",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_north_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "south",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_south_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "south",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_south_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "west",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_west_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "west",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_west_south_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "east",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_east_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "straight",
+				"top_mount": "east",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_straight_east_south_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "down",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "down",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_top",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "down",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_top",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "down",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_top",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "up",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_up_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "up",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_up_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "up",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_up_south_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "up",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_up_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "north",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_north_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "north",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_north_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "south",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_south_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "south",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_south_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "west",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_west_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "west",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_west_south_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "east",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_east_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "bend",
+				"top_mount": "east",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_bend_east_south_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "down",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "down",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_top",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "down",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_top",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "down",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_top",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "up",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_up_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "up",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_up_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "up",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_up_south_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "up",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_up_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "north",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_north_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "north",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_north_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "south",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_south_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "south",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_south_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "west",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_west_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "west",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_west_south_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "east",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_east_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "tee",
+				"top_mount": "east",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_tee_east_south_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "down",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "down",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_top",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "down",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_top",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "down",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_top",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "up",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_up_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "up",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_up_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "up",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_up_south_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "up",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_up_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "north",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_north_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "north",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_north_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "south",
+				"top_facing": "east"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_south_east_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "south",
+				"top_facing": "west"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_south_west_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "west",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_west_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "west",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_west_south_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "east",
+				"top_facing": "north"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_east_north_top"
+			}
+		},
+		{
+			"when": {
+				"top": "heavy_straight",
+				"top_mount": "east",
+				"top_facing": "south"
+			},
+			"apply": {
+				"model": "cableworks:block/cable_tray_heavy_straight_east_south_top"
+			}
+		}
+	]
 }

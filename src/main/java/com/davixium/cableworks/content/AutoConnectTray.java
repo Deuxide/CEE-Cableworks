@@ -80,6 +80,9 @@ public final class AutoConnectTray {
         CableTrayBlock.Slot slot = CableTrayBlock.slotOfNode(start.id());
         if (!sameTray && CableTrayBlock.slotOfNode(end.id()) != slot)
             return "layer";
+        // Wall and ceiling trays are not routed yet: their lanes don't line up with the floor's.
+        if (!sameTray && (CableTrayBlock.mountOf(startState, slot) != Direction.DOWN || CableTrayBlock.mountOf(endState, slot) != Direction.DOWN))
+            return "mount";
 
         List<InWorldNode> chain = new ArrayList<>();
         chain.add(start);
@@ -222,26 +225,13 @@ public final class AutoConnectTray {
         return route;
     }
 
-    // The sides a tray opens to, in the world. Straight trays open along their facing. A north-facing bend opens north and
-    // west, turned by the facing. A north-facing tee opens north, south and west. Empty blocks open to nothing.
+    // The sides a tray opens to, in the world. Only floor trays are routed: wall and ceiling trays open to nothing yet.
     private static List<Direction> openings(BlockState state, CableTrayBlock.Slot slot) {
         if (!(state.getBlock() instanceof CableTrayBlock))
             return List.of();
-        Direction facing = CableTrayBlock.facingOf(state, slot);
-        return switch (CableTrayBlock.layerOf(state, slot)) {
-            case STRAIGHT, HEAVY_STRAIGHT -> List.of(facing, facing.getOpposite());
-            case BEND -> List.of(turn(Direction.NORTH, facing), turn(Direction.WEST, facing));
-            case TEE -> List.of(turn(Direction.NORTH, facing), turn(Direction.SOUTH, facing), turn(Direction.WEST, facing));
-            default -> List.of();
-        };
-    }
-
-    // Turns a direction clockwise as many quarter turns as the facing is from north.
-    private static Direction turn(Direction direction, Direction facing) {
-        Direction result = direction;
-        for (int i = 0; i < facing.get2DDataValue(); i++)
-            result = result.getClockWise();
-        return result;
+        if (CableTrayBlock.mountOf(state, slot) != Direction.DOWN)
+            return List.of();
+        return CableTrayBlock.openingsOf(state, slot);
     }
 
     // The node on this tray that the cable meets. Going north or south, lanes are told apart by their X; going east or west,

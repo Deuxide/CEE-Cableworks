@@ -98,6 +98,9 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
     public static final DirectionProperty BOTTOM_FACING = DirectionProperty.create("bottom_facing", Direction.Plane.HORIZONTAL);
     public static final EnumProperty<TrayLayer> TOP_LAYER = EnumProperty.create("top", TrayLayer.class);
     public static final DirectionProperty TOP_FACING = DirectionProperty.create("top_facing", Direction.Plane.HORIZONTAL);
+    // The face each layer is mounted on: down is the floor, up the ceiling, and the other four are walls.
+    public static final DirectionProperty BOTTOM_MOUNT = DirectionProperty.create("bottom_mount");
+    public static final DirectionProperty TOP_MOUNT = DirectionProperty.create("top_mount");
 
     // All nodes are small, 1x1 pixels.
     private static final float NODE_SIZE = 1 / 16f;
@@ -108,34 +111,28 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
     // Node ids on the top layer start here, so they never clash with the bottom layer's ids.
     private static final int TOP_NODE_OFFSET = 100;
 
-    // Collision shape for each (bottom, top) pair, where each index is layer ordinal * 4 + facing.
+    // Each layer is one of four kinds, mounted on one of six faces and turned one of four ways. Its orientation index is
+    // (layer * 6 + mount) * 4 + facing. Shapes are built for every orientation; the shape for a (bottom, top) pair is built
+    // the first time it is needed.
     private static final int LAYER_COUNT = TrayLayer.values().length;
-    private static final VoxelShape[][] SHAPES = new VoxelShape[LAYER_COUNT * 4][LAYER_COUNT * 4];
+    private static final int ORIENTATIONS = LAYER_COUNT * 6 * 4;
+    private static final VoxelShape[] BOTTOM_SHAPES = new VoxelShape[ORIENTATIONS];
+    private static final VoxelShape[] TOP_SHAPES = new VoxelShape[ORIENTATIONS];
+    private static final VoxelShape[][] SHAPES = new VoxelShape[ORIENTATIONS][ORIENTATIONS];
 
     private static final int placementHelperId = PlacementHelpers.register(new PlacementHelper());
 
     static {
-        VoxelShape[] bottom = new VoxelShape[LAYER_COUNT * 4];
-        VoxelShape[] top = new VoxelShape[LAYER_COUNT * 4];
         for (TrayLayer layer : TrayLayer.values()) {
             double[][] boxes = boxesOf(layer);
             if (boxes == null)
                 continue;
-            VoxelShape[] low = TrayShapes.build(boxes, 0);
-            VoxelShape[] high = TrayShapes.build(boxes, 8);
-            for (int facing = 0; facing < 4; facing++) {
-                bottom[index(layer, facing)] = low[facing];
-                top[index(layer, facing)] = high[facing];
-            }
-        }
-        for (int b = 0; b < LAYER_COUNT * 4; b++) {
-            for (int t = 0; t < LAYER_COUNT * 4; t++) {
-                VoxelShape shape = Shapes.empty();
-                if (bottom[b] != null)
-                    shape = Shapes.or(shape, bottom[b]);
-                if (top[t] != null)
-                    shape = Shapes.or(shape, top[t]);
-                SHAPES[b][t] = shape.optimize();
+            for (int mount = 0; mount < 6; mount++) {
+                for (int facing = 0; facing < 4; facing++) {
+                    int[][] turn = TrayOrientation.matrix(mount, facing);
+                    BOTTOM_SHAPES[index(layer, mount, facing)] = TrayShapes.buildOriented(boxes, 0, turn);
+                    TOP_SHAPES[index(layer, mount, facing)] = TrayShapes.buildOriented(boxes, 8, turn);
+                }
             }
         }
     }
@@ -151,7 +148,7 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BOTTOM_LAYER, BOTTOM_FACING, TOP_LAYER, TOP_FACING);
+        builder.add(BOTTOM_LAYER, BOTTOM_FACING, BOTTOM_MOUNT, TOP_LAYER, TOP_FACING, TOP_MOUNT);
     }
 
     // Boxes for each kind of layer, for facing NORTH.
@@ -176,8 +173,34 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
         };
     }
 
-    private static int index(TrayLayer layer, int facing) {
-        return layer.ordinal() * 4 + facing;
+    private static int index(TrayLayer layer, int mount, int facing) {
+        return (layer.ordinal() * 6 + mount) * 4 + facing;
+    }
+
+    /** The mount's index in TrayOrientation's order: down, up, north, south, west, east. */
+    public static int mountIndex(Direction mount) {
+        return switch (mount) {
+            case DOWN -> TrayOrientation.DOWN;
+            case UP -> TrayOrientation.UP;
+            case NORTH -> TrayOrientation.NORTH;
+            case SOUTH -> TrayOrientation.SOUTH;
+            case WEST -> TrayOrientation.WEST;
+            case EAST -> TrayOrientation.EAST;
+        };
+    }
+
+    // The rotation of a layer: its facing turns it on the floor, then its mount lays it on that face.
+    private static int[][] orientationOf(BlockState state, Slot slot) {
+        return TrayOrientation.matrix(mountIndex(mountOf(state, slot)), facingOf(state, slot).get2DDataValue());
+    }
+
+    private static DirectionProperty mountProperty(Slot slot) {
+        return slot == Slot.BOTTOM ? BOTTOM_MOUNT : TOP_MOUNT;
+    }
+
+    /** The face a layer is mounted on: down for the floor, up for the ceiling, or the wall's direction. */
+    public static Direction mountOf(BlockState state, Slot slot) {
+        return state.getValue(mountProperty(slot));
     }
 
     private static EnumProperty<TrayLayer> layerProperty(Slot slot) {
@@ -200,8 +223,8 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
         return defaultBlockState().setValue(BOTTOM_LAYER, TrayLayer.NONE).setValue(TOP_LAYER, TrayLayer.NONE);
     }
 
-    private static BlockState withLayer(BlockState base, Slot slot, TrayLayer layer, Direction facing) {
-        return base.setValue(layerProperty(slot), layer).setValue(facingProperty(slot), facing);
+    private static BlockState withLayer(BlockState base, Slot slot, TrayLayer layer, Direction mount, Direction facing) {
+        return base.setValue(layerProperty(slot), layer).setValue(mountProperty(slot), mount).setValue(facingProperty(slot), facing);
     }
 
     /** The layer a click on a block is in: the top layer when the click is in the upper half. */
@@ -209,11 +232,39 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
         return context.getClickLocation().y - context.getClickedPos().getY() > 0.5 ? Slot.TOP : Slot.BOTTOM;
     }
 
+    // The layer a new tray goes in. On the floor and ceiling, the click's height picks the layer as before. On a wall the layers
+    // stack in depth, so the bottom layer, the one that touches the wall, is used.
+    private static Slot slotFor(BlockPlaceContext context) {
+        return mountFor(context) == Direction.DOWN ? slotForClick(context) : Slot.BOTTOM;
+    }
+
+    // The face a new tray touches: the opposite of the face of the block that was clicked.
+    private static Direction mountFor(BlockPlaceContext context) {
+        return context.getClickedFace().getOpposite();
+    }
+
+    // The facing a new tray gets. Floors and ceilings use the player's facing. A wall tray runs along the wall, towards the side
+    // the player looks to, so it lies flat against the wall.
+    private static Direction facingFor(BlockPlaceContext context, Direction mount) {
+        if (mount.getAxis().isVertical())
+            return context.getHorizontalDirection();
+        Player player = context.getPlayer();
+        Vec3 view = player == null ? Vec3.ZERO : player.getLookAngle();
+        if (mount.getAxis() == Direction.Axis.Z)
+            return view.x < 0 ? Direction.WEST : Direction.EAST;
+        return view.z < 0 ? Direction.NORTH : Direction.SOUTH;
+    }
+
+    // Horizontal directions turn clockwise; up and down stay as they are.
+    private static Direction turnHorizontal(Direction direction) {
+        return direction.getAxis().isHorizontal() ? direction.getClockWise() : direction;
+    }
+
     /** The state after placing the target: the existing tray block at that spot, or a new one, with the layer filled. */
     public BlockState placedState(Level level, PlacementTarget target) {
         BlockState existing = level.getBlockState(target.pos());
         BlockState base = existing.is(this) ? existing : emptyState();
-        return withLayer(base, target.slot(), target.layer(), target.facing());
+        return withLayer(base, target.slot(), target.layer(), target.mount(), target.facing());
     }
 
     /**
@@ -222,16 +273,17 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
      */
     public BlockState placementState(BlockPlaceContext context, TrayRules.Kind kind) {
         BlockState existing = context.getLevel().getBlockState(context.getClickedPos());
-        Slot slot = slotForClick(context);
+        Slot slot = slotFor(context);
+        Direction mount = mountFor(context);
         BlockState base = existing.is(this) ? existing : emptyState();
         if (layerOf(base, slot) != TrayLayer.NONE)
             return null;
-        return withLayer(base, slot, TrayLayer.of(kind), context.getHorizontalDirection());
+        return withLayer(base, slot, TrayLayer.of(kind), mount, facingFor(context, mount));
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return withLayer(emptyState(), slotForClick(context), TrayLayer.STRAIGHT, context.getHorizontalDirection());
+        return withLayer(emptyState(), slotForClick(context), TrayLayer.STRAIGHT, Direction.DOWN, context.getHorizontalDirection());
     }
 
     // A held tray can be placed into a free layer of a tray that is already in the spot next to a normal block.
@@ -240,20 +292,24 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
     protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         if (!(context.getItemInHand().getItem() instanceof TrayItem))
             return false;
-        return layerOf(state, slotForClick(context)) == TrayLayer.NONE;
+        return layerOf(state, slotFor(context)) == TrayLayer.NONE;
     }
 
     @Override
     public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
         return originalState
                 .setValue(BOTTOM_FACING, originalState.getValue(BOTTOM_FACING).getClockWise())
-                .setValue(TOP_FACING, originalState.getValue(TOP_FACING).getClockWise());
+                .setValue(TOP_FACING, originalState.getValue(TOP_FACING).getClockWise())
+                .setValue(BOTTOM_MOUNT, turnHorizontal(originalState.getValue(BOTTOM_MOUNT)))
+                .setValue(TOP_MOUNT, turnHorizontal(originalState.getValue(TOP_MOUNT)));
     }
 
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(BOTTOM_FACING, rotation.rotate(state.getValue(BOTTOM_FACING)))
-                .setValue(TOP_FACING, rotation.rotate(state.getValue(TOP_FACING)));
+                .setValue(TOP_FACING, rotation.rotate(state.getValue(TOP_FACING)))
+                .setValue(BOTTOM_MOUNT, rotation.rotate(state.getValue(BOTTOM_MOUNT)))
+                .setValue(TOP_MOUNT, rotation.rotate(state.getValue(TOP_MOUNT)));
     }
 
     @Override
@@ -261,12 +317,39 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
         Direction bottom = state.getValue(BOTTOM_FACING);
         Direction top = state.getValue(TOP_FACING);
         return state.setValue(BOTTOM_FACING, mirror.getRotation(bottom).rotate(bottom))
-                .setValue(TOP_FACING, mirror.getRotation(top).rotate(top));
+                .setValue(TOP_FACING, mirror.getRotation(top).rotate(top))
+                .setValue(BOTTOM_MOUNT, mirror.getRotation(state.getValue(BOTTOM_MOUNT)).rotate(state.getValue(BOTTOM_MOUNT)))
+                .setValue(TOP_MOUNT, mirror.getRotation(state.getValue(TOP_MOUNT)).rotate(state.getValue(TOP_MOUNT)));
+    }
+
+    /** The horizontal sides where a cable can leave a layer, in the world. Empty when the layer is none. */
+    public static List<Direction> openingsOf(BlockState state, Slot slot) {
+        // The floor model, facing north: straight and heavy trays run north to south, bends open north and west, and tees
+        // open north, south and west.
+        int[][] floor = switch (layerOf(state, slot)) {
+            case NONE -> new int[0][];
+            case STRAIGHT, HEAVY_STRAIGHT -> new int[][] {{0, 0, -1}, {0, 0, 1}};
+            case BEND -> new int[][] {{0, 0, -1}, {-1, 0, 0}};
+            case TEE -> new int[][] {{0, 0, -1}, {0, 0, 1}, {-1, 0, 0}};
+        };
+        int[][] turn = orientationOf(state, slot);
+        List<Direction> sides = new ArrayList<>();
+        for (int[] v : floor) {
+            int[] w = TrayOrientation.apply(turn, v);
+            if (w[1] == 0)
+                sides.add(Direction.fromDelta(w[0], 0, w[2]));
+        }
+        return sides;
     }
 
     private static VoxelShape shapeOf(BlockState state) {
-        int bottom = index(state.getValue(BOTTOM_LAYER), state.getValue(BOTTOM_FACING).get2DDataValue());
-        int top = index(state.getValue(TOP_LAYER), state.getValue(TOP_FACING).get2DDataValue());
+        int bottom = index(layerOf(state, Slot.BOTTOM), mountIndex(mountOf(state, Slot.BOTTOM)), facingOf(state, Slot.BOTTOM).get2DDataValue());
+        int top = index(layerOf(state, Slot.TOP), mountIndex(mountOf(state, Slot.TOP)), facingOf(state, Slot.TOP).get2DDataValue());
+        if (SHAPES[bottom][top] == null) {
+            VoxelShape low = BOTTOM_SHAPES[bottom] == null ? Shapes.empty() : BOTTOM_SHAPES[bottom];
+            VoxelShape high = TOP_SHAPES[top] == null ? Shapes.empty() : TOP_SHAPES[top];
+            SHAPES[bottom][top] = Shapes.or(low, high).optimize();
+        }
         return SHAPES[bottom][top];
     }
 
@@ -422,8 +505,11 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
 
 
     private static Vec3 nodePosition(BlockState state, Slot slot, int index) {
-        Vec3 p = rotateNode(nodesOf(layerOf(state, slot))[index], facingOf(state, slot));
-        return slot == Slot.TOP ? p.add(0, TOP_HEIGHT, 0) : p;
+        Vec3 p = nodesOf(layerOf(state, slot))[index];
+        // Turned about the block centre, as the model is. The top layer's height is part of the model, so it is added first.
+        double[] local = {p.x - 0.5, p.y + (slot == Slot.TOP ? TOP_HEIGHT : 0) - 0.5, p.z - 0.5};
+        double[] r = TrayOrientation.apply(orientationOf(state, slot), local);
+        return new Vec3(r[0] + 0.5, r[1] + 0.5, r[2] + 0.5);
     }
 
     @Override
@@ -444,16 +530,8 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
         return result;
     }
 
-    // One clockwise quarter turn seen from above, the same as TrayShapes.rotateQuarter but for points.
-    private static Vec3 rotateNode(Vec3 north, Direction facing) {
-        Vec3 p = north;
-        for (int i = 0; i < facing.get2DDataValue(); i++)
-            p = new Vec3(1 - p.z, p.y, p.x);
-        return p;
-    }
-
-    /** A tray placement: the block position, the layer to fill, the kind, and the new tray's facing. */
-    public record PlacementTarget(BlockPos pos, Slot slot, TrayLayer layer, Direction facing) {
+    /** A tray placement: the block position, the layer to fill, the kind, the face it is mounted on, and the new tray's facing. */
+    public record PlacementTarget(BlockPos pos, Slot slot, TrayLayer layer, Direction mount, Direction facing) {
     }
 
     /**
@@ -506,6 +584,9 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
             Vec3 local = hit.getLocation().subtract(pos.getX(), pos.getY(), pos.getZ());
             // The aimed layer: the top one when the crosshair is in the upper half, or when it's the only one.
             Slot aimed = hasTop && (local.y > 0.5 || !hasBottom) ? Slot.TOP : Slot.BOTTOM;
+            // Only floor trays are extended from the side for now. Wall and ceiling trays are not.
+            if (mountOf(state, aimed) != Direction.DOWN)
+                return null;
             Direction facing = facingOf(state, aimed);
             TrayRules.Kind placed = layerOf(state, aimed).toKind();
 
@@ -536,7 +617,7 @@ public class CableTrayBlock extends SimpleElectricalDeviceBlock<ConnectorDevice>
             } else if (!target.canBeReplaced()) {
                 return null;
             }
-            return new PlacementTarget(newPos, aimed, TrayLayer.of(held), turnClockwise(facing, rotations[side]));
+            return new PlacementTarget(newPos, aimed, TrayLayer.of(held), Direction.DOWN, turnClockwise(facing, rotations[side]));
         }
 
         // The cursor zone from its offset: 'along' is toward the facing, 'across' toward the right.
