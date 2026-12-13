@@ -42,7 +42,7 @@ These are not implemented yet.
 
 - **Create** by the Create team (simibubi and contributors).
 - **Create: Electro Energetics** by George_VI, which provides the connector logic these trays use.
-- **Claude** :3 I give claude pseudocode snippet for it to work with. So claude only applies my code snippet and ideas
+- **Claude** :3 I don't like java, I need something that works, and I'm a bad coder
 
 models, texture, and arts all come from me (claude only make my bad code works)
 
